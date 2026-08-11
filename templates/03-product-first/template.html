@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{COMPANY}} — Pitch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body {
+    font-family: "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif;
+    background: #FFF9F5;
+    color: #2B2118;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 9vmin 11vmin;
+    position: relative;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 1.7vmin;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FF5A5F;
+    background: #FFE9E5;
+    border-radius: 999px;
+    padding: 0.8vmin 2.2vmin;
+    margin-bottom: 3.5vmin;
+    align-self: flex-start;
+  }
+  h1 { font-size: 10vmin; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; color: #FF5A5F; }
+  h2 { font-size: 6.5vmin; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; max-width: 24ch; }
+  .sub { margin-top: 2.6vmin; font-size: 2.6vmin; color: #6B5D52; max-width: 50ch; line-height: 1.55; }
+  .cards { margin-top: 5vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr)); gap: 3vmin; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 4vmin;
+    box-shadow: 0 6px 24px rgba(255, 90, 95, 0.10);
+    font-size: 2.5vmin;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .card .dot { width: 2.4vmin; height: 2.4vmin; border-radius: 50%; background: #FF5A5F; margin-bottom: 2vmin; }
+  .split { display: flex; gap: 8vmin; align-items: center; margin-top: 2vmin; }
+  .split .text { flex: 1; }
+  .phone {
+    width: 30vmin; height: 60vmin; flex-shrink: 0;
+    background: #2B2118; border-radius: 5vmin; padding: 1.4vmin;
+    box-shadow: 0 20px 50px rgba(43, 33, 24, 0.25);
+  }
+  .phone .screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #FFE9E5, #FFD3CC);
+    border-radius: 4vmin;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 1.9vmin; font-weight: 600; color: #B04A4E;
+    padding: 3vmin;
+  }
+  .stats { margin-top: 5vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(22ch, 1fr)); gap: 3vmin; }
+  .stat-card {
+    background: #FFFFFF; border-radius: 20px; padding: 4vmin;
+    box-shadow: 0 6px 24px rgba(255, 90, 95, 0.10); text-align: center;
+  }
+  .stat-card .n { font-size: 7vmin; font-weight: 800; color: #FF5A5F; letter-spacing: -0.02em; }
+  .stat-card .l { font-size: 1.9vmin; font-weight: 700; color: #6B5D52; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 1vmin; }
+  .team { margin-top: 5vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr)); gap: 3vmin; }
+  .member {
+    background: #FFFFFF; border-radius: 20px; padding: 4vmin;
+    box-shadow: 0 6px 24px rgba(255, 90, 95, 0.10);
+  }
+  .member .avatar {
+    width: 8vmin; height: 8vmin; border-radius: 50%;
+    background: linear-gradient(135deg, #FF5A5F, #FF8A65);
+    margin-bottom: 2.4vmin;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 3.2vmin; font-weight: 800;
+  }
+  .member .name { font-size: 2.9vmin; font-weight: 800; }
+  .member .role { font-size: 2.1vmin; color: #6B5D52; margin-top: 0.8vmin; line-height: 1.5; }
+  .footer-note { position: absolute; bottom: 5vmin; left: 11vmin; font-size: 2vmin; color: #A3968B; }
+  .hud {
+    position: fixed; bottom: 2rem; right: 2rem;
+    font-size: 0.8rem; font-weight: 700; color: #D8C7BC;
+    z-index: 10; font-variant-numeric: tabular-nums;
+  }
+  @media print {
+    html { scroll-snap-type: none; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { min-height: 0; height: 100vh; break-after: page; }
+    .hud { display: none; }
+  }
+  @page { size: landscape; margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <h1>{{COMPANY}}</h1>
+  <p class="sub">{{TAGLINE}}</p>
+  <p class="footer-note">{{PRESENTER}} · {{DATE}}</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Problem</p>
+  <h2>{{PROBLEM_HEADLINE}}</h2>
+  <div class="cards">
+    <div class="card"><div class="dot"></div>{{PROBLEM_1}}</div>
+    <div class="card"><div class="dot"></div>{{PROBLEM_2}}</div>
+    <div class="card"><div class="dot"></div>{{PROBLEM_3}}</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Solution</p>
+  <h2>{{SOLUTION_HEADLINE}}</h2>
+  <p class="sub">{{SOLUTION_BODY}}</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Product</p>
+  <div class="split">
+    <div class="text">
+      <h2>{{PRODUCT_HEADLINE}}</h2>
+      <div class="cards" style="grid-template-columns: 1fr;">
+        <div class="card">{{PRODUCT_POINT_1}}</div>
+        <div class="card">{{PRODUCT_POINT_2}}</div>
+        <div class="card">{{PRODUCT_POINT_3}}</div>
+      </div>
+    </div>
+    <div class="phone"><div class="screen">Drop your product screenshot here — replace this .screen div with an &lt;img&gt;</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Market</p>
+  <h2>{{MARKET_NOTE}}</h2>
+  <div class="stats">
+    <div class="stat-card"><div class="n">{{MARKET_TAM}}</div><div class="l">TAM</div></div>
+    <div class="stat-card"><div class="n">{{MARKET_SAM}}</div><div class="l">SAM</div></div>
+    <div class="stat-card"><div class="n">{{MARKET_SOM}}</div><div class="l">SOM</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Business model</p>
+  <h2>{{MODEL_HEADLINE}}</h2>
+  <p class="sub">{{MODEL_BODY}}</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Traction</p>
+  <h2>People love it</h2>
+  <div class="stats">
+    <div class="stat-card"><div class="n">{{TRACTION_METRIC_1}}</div><div class="l">{{TRACTION_LABEL_1}}</div></div>
+    <div class="stat-card"><div class="n">{{TRACTION_METRIC_2}}</div><div class="l">{{TRACTION_LABEL_2}}</div></div>
+    <div class="stat-card"><div class="n">{{TRACTION_METRIC_3}}</div><div class="l">{{TRACTION_LABEL_3}}</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Competition</p>
+  <h2>{{COMPETITION_HEADLINE}}</h2>
+  <div class="cards">
+    <div class="card"><div class="dot"></div>{{ADVANTAGE_1}}</div>
+    <div class="card"><div class="dot"></div>{{ADVANTAGE_2}}</div>
+    <div class="card"><div class="dot"></div>{{ADVANTAGE_3}}</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Team</p>
+  <h2>The people building it</h2>
+  <div class="team">
+    <div class="member"><div class="avatar">1</div><div class="name">{{TEAM_NAME_1}}</div><div class="role">{{TEAM_ROLE_1}}</div></div>
+    <div class="member"><div class="avatar">2</div><div class="name">{{TEAM_NAME_2}}</div><div class="role">{{TEAM_ROLE_2}}</div></div>
+    <div class="member"><div class="avatar">3</div><div class="name">{{TEAM_NAME_3}}</div><div class="role">{{TEAM_ROLE_3}}</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The ask</p>
+  <h2>We're raising {{ASK_AMOUNT}}</h2>
+  <div class="cards">
+    <div class="card"><div class="dot"></div>{{ASK_USE_1}}</div>
+    <div class="card"><div class="dot"></div>{{ASK_USE_2}}</div>
+    <div class="card"><div class="dot"></div>{{ASK_USE_3}}</div>
+  </div>
+  <p class="footer-note">{{CONTACT_EMAIL}}</p>
+</section>
+
+<div class="hud" id="counter"></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  let i = 0;
+  const update = () => counter.textContent = (i + 1) + ' / ' + slides.length;
+  const go = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+    update();
+  };
+  addEventListener('keydown', e => {
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  let t;
+  addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const mid = scrollY + innerHeight / 2;
+      const n = slides.findIndex(s => mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight);
+      if (n >= 0) { i = n; update(); }
+    }, 80);
+  }, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

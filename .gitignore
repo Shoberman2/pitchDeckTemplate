@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+
+# Generated decks are personal pitch material — never commit them by default.
+# Delete these two lines if you *want* to version your decks in a private fork.
+decks/*
+!decks/.gitkeep

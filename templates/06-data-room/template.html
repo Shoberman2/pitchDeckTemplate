@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{COMPANY}} — Pitch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    background: #FFFFFF;
+    color: #16212E;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: relative;
+  }
+  .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2.4vmin 6vmin;
+    border-bottom: 2px solid #16212E;
+  }
+  .bar .co { font-size: 1.9vmin; font-weight: 700; letter-spacing: 0.06em; }
+  .bar .sec { font-size: 1.6vmin; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #1B5FAA; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 5vmin 6vmin; }
+  .foot {
+    display: flex; justify-content: space-between;
+    padding: 1.8vmin 6vmin;
+    border-top: 1px solid #D6DDE6;
+    font-size: 1.5vmin; color: #74808F;
+  }
+  h1 { font-size: 8.5vmin; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  h2 { font-size: 4.6vmin; font-weight: 700; letter-spacing: -0.01em; line-height: 1.12; max-width: 34ch; }
+  .sub { margin-top: 2.4vmin; font-size: 2.2vmin; color: #4A5766; max-width: 62ch; line-height: 1.6; }
+  table { margin-top: 4vmin; border-collapse: collapse; width: 100%; max-width: 130ch; font-size: 2vmin; }
+  th {
+    text-align: left; font-size: 1.6vmin; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #74808F; font-weight: 700; padding: 1.6vmin 2.4vmin;
+    border-bottom: 2px solid #16212E;
+  }
+  td { padding: 2vmin 2.4vmin; border-bottom: 1px solid #D6DDE6; line-height: 1.5; vertical-align: top; }
+  td.key { font-weight: 700; white-space: nowrap; color: #1B5FAA; }
+  .panel-row { margin-top: 4vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr)); gap: 2.4vmin; max-width: 130ch; }
+  .panel { background: #F3F5F8; border-top: 3px solid #1B5FAA; padding: 3.2vmin; }
+  .panel .n { font-size: 6vmin; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .panel .l { font-size: 1.6vmin; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #74808F; margin-top: 1vmin; }
+  .chart { margin-top: 4vmin; display: flex; align-items: flex-end; gap: 2.4vmin; height: 30vmin; max-width: 66vmin; border-bottom: 2px solid #16212E; padding: 0 2vmin; }
+  .chart .col { flex: 1; background: #C9D7E8; position: relative; }
+  .chart .col.hot { background: #1B5FAA; }
+  .chart .col span {
+    position: absolute; bottom: -3.4vmin; left: 0; right: 0; text-align: center;
+    font-size: 1.5vmin; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #74808F;
+  }
+  .footnote { margin-top: 6vmin; font-size: 1.6vmin; color: #74808F; max-width: 90ch; line-height: 1.6; }
+  .hud {
+    position: fixed; bottom: 0.9rem; right: 6vmin;
+    font-size: 0.75rem; font-weight: 600; color: #A6B1BE;
+    z-index: 10; font-variant-numeric: tabular-nums;
+  }
+  @media print {
+    html { scroll-snap-type: none; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { min-height: 0; height: 100vh; break-after: page; }
+    .hud { display: none; }
+  }
+  @page { size: landscape; margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">Confidential</span></div>
+  <div class="body">
+    <h1>{{COMPANY}}</h1>
+    <p class="sub">{{TAGLINE}}</p>
+  </div>
+  <div class="foot"><span>{{PRESENTER}}</span><span>{{DATE}}</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">01 · Problem</span></div>
+  <div class="body">
+    <h2>{{PROBLEM_HEADLINE}}</h2>
+    <table>
+      <tr><th>Observation</th><th>Detail</th></tr>
+      <tr><td class="key">Finding 1</td><td>{{PROBLEM_1}}</td></tr>
+      <tr><td class="key">Finding 2</td><td>{{PROBLEM_2}}</td></tr>
+      <tr><td class="key">Finding 3</td><td>{{PROBLEM_3}}</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">02 · Solution</span></div>
+  <div class="body">
+    <h2>{{SOLUTION_HEADLINE}}</h2>
+    <p class="sub">{{SOLUTION_BODY}}</p>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">03 · Product</span></div>
+  <div class="body">
+    <h2>{{PRODUCT_HEADLINE}}</h2>
+    <table>
+      <tr><th>Capability</th><th>Description</th></tr>
+      <tr><td class="key">Core</td><td>{{PRODUCT_POINT_1}}</td></tr>
+      <tr><td class="key">Workflow</td><td>{{PRODUCT_POINT_2}}</td></tr>
+      <tr><td class="key">Platform</td><td>{{PRODUCT_POINT_3}}</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">04 · Market</span></div>
+  <div class="body">
+    <h2>{{MARKET_NOTE}}</h2>
+    <div class="chart">
+      <div class="col" style="height: 92%"><span>TAM {{MARKET_TAM}}</span></div>
+      <div class="col" style="height: 54%"><span>SAM {{MARKET_SAM}}</span></div>
+      <div class="col hot" style="height: 24%"><span>SOM {{MARKET_SOM}}</span></div>
+    </div>
+    <p class="footnote">Source: replace with your market-size methodology and citations.</p>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">05 · Business model</span></div>
+  <div class="body">
+    <h2>{{MODEL_HEADLINE}}</h2>
+    <p class="sub">{{MODEL_BODY}}</p>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">06 · Traction</span></div>
+  <div class="body">
+    <h2>Key operating metrics</h2>
+    <div class="panel-row">
+      <div class="panel"><div class="n">{{TRACTION_METRIC_1}}</div><div class="l">{{TRACTION_LABEL_1}}</div></div>
+      <div class="panel"><div class="n">{{TRACTION_METRIC_2}}</div><div class="l">{{TRACTION_LABEL_2}}</div></div>
+      <div class="panel"><div class="n">{{TRACTION_METRIC_3}}</div><div class="l">{{TRACTION_LABEL_3}}</div></div>
+    </div>
+    <p class="footnote">Metrics as of {{DATE}}. Replace with audited or exportable figures where available.</p>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">07 · Competitive position</span></div>
+  <div class="body">
+    <h2>{{COMPETITION_HEADLINE}}</h2>
+    <table>
+      <tr><th>Advantage</th><th>Basis</th></tr>
+      <tr><td class="key">Moat 1</td><td>{{ADVANTAGE_1}}</td></tr>
+      <tr><td class="key">Moat 2</td><td>{{ADVANTAGE_2}}</td></tr>
+      <tr><td class="key">Moat 3</td><td>{{ADVANTAGE_3}}</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">08 · Team</span></div>
+  <div class="body">
+    <h2>Leadership</h2>
+    <table>
+      <tr><th>Name</th><th>Background</th></tr>
+      <tr><td class="key">{{TEAM_NAME_1}}</td><td>{{TEAM_ROLE_1}}</td></tr>
+      <tr><td class="key">{{TEAM_NAME_2}}</td><td>{{TEAM_ROLE_2}}</td></tr>
+      <tr><td class="key">{{TEAM_NAME_3}}</td><td>{{TEAM_ROLE_3}}</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"><span class="co">{{COMPANY}}</span><span class="sec">09 · Use of proceeds</span></div>
+  <div class="body">
+    <h2>Raising {{ASK_AMOUNT}}</h2>
+    <table>
+      <tr><th>Allocation</th><th>Purpose</th></tr>
+      <tr><td class="key">Area 1</td><td>{{ASK_USE_1}}</td></tr>
+      <tr><td class="key">Area 2</td><td>{{ASK_USE_2}}</td></tr>
+      <tr><td class="key">Area 3</td><td>{{ASK_USE_3}}</td></tr>
+    </table>
+    <p class="footnote">Contact: {{CONTACT_EMAIL}}</p>
+  </div>
+  <div class="foot"><span>{{COMPANY}} — investor materials</span><span>10</span></div>
+</section>
+
+<div class="hud" id="counter"></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  let i = 0;
+  const update = () => counter.textContent = (i + 1) + ' / ' + slides.length;
+  const go = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+    update();
+  };
+  addEventListener('keydown', e => {
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  let t;
+  addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const mid = scrollY + innerHeight / 2;
+      const n = slides.findIndex(s => mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight);
+      if (n >= 0) { i = n; update(); }
+    }, 80);
+  }, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

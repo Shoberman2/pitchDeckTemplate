@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Deck Kit — Template Gallery</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, "Helvetica Neue", sans-serif;
+    background: #101014;
+    color: #F0F0EE;
+    padding: 4rem 5vw 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { max-width: 70ch; margin-bottom: 3.5rem; }
+  h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin-top: 1rem; color: #9A9AA4; line-height: 1.6; }
+  header code { background: #1E1E26; padding: 0.15em 0.5em; border-radius: 6px; font-size: 0.9em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2.5rem;
+  }
+  .card {
+    background: #17171D;
+    border: 1px solid #26262E;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #4A4A58; }
+  .thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #000;
+  }
+  .thumb iframe {
+    width: 400%;
+    height: 400%;
+    transform: scale(0.25);
+    transform-origin: top left;
+    border: 0;
+    pointer-events: none;
+  }
+  .thumb a {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .meta { padding: 1.4rem 1.6rem 1.6rem; }
+  .meta .num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; color: #7A7A86; }
+  .meta h2 { font-size: 1.25rem; font-weight: 750; margin-top: 0.35rem; letter-spacing: -0.01em; }
+  .meta .lineage { margin-top: 0.5rem; font-size: 0.85rem; color: #9A9AA4; line-height: 1.5; }
+  .meta .best { margin-top: 0.8rem; font-size: 0.85rem; color: #C9C9D2; line-height: 1.5; }
+  .meta .best strong { color: #F0F0EE; }
+  .open {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #101014;
+    background: #F0F0EE;
+    padding: 0.55em 1.1em;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .open:hover { background: #FFFFFF; }
+  footer { margin-top: 4rem; color: #7A7A86; font-size: 0.85rem; line-height: 1.7; max-width: 75ch; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pitch Deck Kit — Template Gallery</h1>
+  <p>All six templates filled with the same sample company (<strong>Harvest Line</strong>, a farm-to-restaurant marketplace) so the only thing that changes between previews is the design. Click any card to open the full deck — navigate with <code>←</code> <code>→</code> <code>space</code>, print to PDF in landscape.</p>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="01-monochrome-authority/index.html" loading="lazy" title="Monochrome Authority preview"></iframe>
+      <a href="01-monochrome-authority/index.html" aria-label="Open Monochrome Authority"></a>
+    </div>
+    <div class="meta">
+      <div class="num">01</div>
+      <h2>Monochrome Authority</h2>
+      <p class="lineage">Dropbox ’07 · YC house style · Sequoia outline</p>
+      <p class="best"><strong>Best for:</strong> ideas strong enough to stand alone; technical founders; pre-seed with nothing to show but the insight.</p>
+      <a class="open" href="01-monochrome-authority/index.html">Open deck →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="02-bold-metrics/index.html" loading="lazy" title="Bold Metrics preview"></iframe>
+      <a href="02-bold-metrics/index.html" aria-label="Open Bold Metrics"></a>
+    </div>
+    <div class="meta">
+      <div class="num">02</div>
+      <h2>Bold Metrics</h2>
+      <p class="lineage">Uber ’08 · Buffer ’11 · Coinbase ’12</p>
+      <p class="best"><strong>Best for:</strong> post-traction rounds where growth is the story; traction appears by slide three.</p>
+      <a class="open" href="02-bold-metrics/index.html">Open deck →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="03-product-first/index.html" loading="lazy" title="Product-First Warmth preview"></iframe>
+      <a href="03-product-first/index.html" aria-label="Open Product-First Warmth"></a>
+    </div>
+    <div class="meta">
+      <div class="num">03</div>
+      <h2>Product-First Warmth</h2>
+      <p class="lineage">Airbnb ’09 · Tinder · Mint ’07</p>
+      <p class="best"><strong>Best for:</strong> consumer apps and marketplaces; includes a CSS phone frame for real screenshots.</p>
+      <a class="open" href="03-product-first/index.html">Open deck →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="04-gradient-modern/index.html" loading="lazy" title="Gradient Modern preview"></iframe>
+      <a href="04-gradient-modern/index.html" aria-label="Open Gradient Modern"></a>
+    </div>
+    <div class="meta">
+      <div class="num">04</div>
+      <h2>Gradient Modern</h2>
+      <p class="lineage">Stripe/Linear-era devtool visual language</p>
+      <p class="best"><strong>Best for:</strong> developer tools, AI and infrastructure platforms pitching a technical vision.</p>
+      <a class="open" href="04-gradient-modern/index.html">Open deck →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="05-editorial-narrative/index.html" loading="lazy" title="Editorial Narrative preview"></iframe>
+      <a href="05-editorial-narrative/index.html" aria-label="Open Editorial Narrative"></a>
+    </div>
+    <div class="meta">
+      <div class="num">05</div>
+      <h2>Editorial Narrative</h2>
+      <p class="lineage">LinkedIn ’04 Series B · glossy DTC decks</p>
+      <p class="best"><strong>Best for:</strong> mission-driven stories and send-ahead decks that must survive being read without you.</p>
+      <a class="open" href="05-editorial-narrative/index.html">Open deck →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="thumb">
+      <iframe src="06-data-room/index.html" loading="lazy" title="Data Room preview"></iframe>
+      <a href="06-data-room/index.html" aria-label="Open Data Room"></a>
+    </div>
+    <div class="meta">
+      <div class="num">06</div>
+      <h2>Data Room</h2>
+      <p class="lineage">LinkedIn ’04 · Mint matrices · Series C+ style</p>
+      <p class="best"><strong>Best for:</strong> enterprise, fintech, and growth rounds where unit economics are the pitch.</p>
+      <a class="open" href="06-data-room/index.html">Open deck →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Generate your own deck with <code>/pitch-new &lt;your idea&gt;</code>, or get a recommendation first with <code>/pitch-recommend &lt;your idea&gt;</code>. These examples were generated from <code>templates/</code> using the shared placeholder contract in <code>templates/PLACEHOLDERS.md</code>.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{COMPANY}} — Pitch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body {
+    font-family: "SF Pro Display", system-ui, "Segoe UI", sans-serif;
+    background: #0A0E1A;
+    color: #EDF0F7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10vmin;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    background-size: 6vmin 6vmin;
+  }
+  .glow {
+    position: absolute; width: 70vmin; height: 70vmin; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 65%);
+    top: -20vmin; right: -15vmin; pointer-events: none;
+  }
+  .glow.cyan { background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 65%); top: auto; bottom: -25vmin; left: -15vmin; right: auto; }
+  .kicker {
+    font-size: 1.7vmin; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    background: linear-gradient(90deg, #6366F1, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 3.5vmin;
+  }
+  h1 {
+    font-size: 11vmin; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    background: linear-gradient(120deg, #EDF0F7 30%, #6366F1 75%, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 { font-size: 6.8vmin; font-weight: 750; letter-spacing: -0.025em; line-height: 1.05; max-width: 24ch; }
+  h2 .grad {
+    background: linear-gradient(90deg, #6366F1, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 3vmin; font-size: 2.5vmin; color: #98A2C0; max-width: 52ch; line-height: 1.6; }
+  .glass-grid { margin-top: 5vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr)); gap: 3vmin; position: relative; }
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 3.6vmin;
+    font-size: 2.4vmin;
+    line-height: 1.55;
+    color: #C7CDE2;
+    backdrop-filter: blur(8px);
+  }
+  .glass .num {
+    font-size: 1.7vmin; font-weight: 700; letter-spacing: 0.2em;
+    background: linear-gradient(90deg, #6366F1, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    display: block; margin-bottom: 1.6vmin;
+  }
+  .metric-grid { margin-top: 6vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(22ch, 1fr)); gap: 3vmin; position: relative; }
+  .metric {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px; padding: 4vmin; text-align: center;
+  }
+  .metric .n {
+    font-size: 8vmin; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(120deg, #6366F1, #22D3EE);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .metric .l { font-size: 1.8vmin; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #98A2C0; margin-top: 1.2vmin; }
+  .team { margin-top: 5vmin; display: grid; grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr)); gap: 3vmin; position: relative; }
+  .team .name { font-size: 3vmin; font-weight: 700; }
+  .team .role { font-size: 2.1vmin; color: #98A2C0; margin-top: 0.8vmin; line-height: 1.55; }
+  .footer-note { position: absolute; bottom: 5vmin; left: 10vmin; font-size: 1.9vmin; color: #5A6484; }
+  .hud {
+    position: fixed; bottom: 2rem; right: 2rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    color: #3D4663; z-index: 10; font-variant-numeric: tabular-nums;
+  }
+  @media print {
+    html { scroll-snap-type: none; }
+    body { background: #0A0E1A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide { min-height: 0; height: 100vh; break-after: page; }
+    .hud { display: none; }
+  }
+  @page { size: landscape; margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="glow"></div><div class="glow cyan"></div>
+  <h1>{{COMPANY}}</h1>
+  <p class="sub">{{TAGLINE}}</p>
+  <p class="footer-note">{{PRESENTER}} · {{DATE}}</p>
+</section>
+
+<section class="slide">
+  <div class="glow"></div>
+  <p class="kicker">Problem</p>
+  <h2>{{PROBLEM_HEADLINE}}</h2>
+  <div class="glass-grid">
+    <div class="glass"><span class="num">01</span>{{PROBLEM_1}}</div>
+    <div class="glass"><span class="num">02</span>{{PROBLEM_2}}</div>
+    <div class="glass"><span class="num">03</span>{{PROBLEM_3}}</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow cyan"></div>
+  <p class="kicker">Solution</p>
+  <h2><span class="grad">{{SOLUTION_HEADLINE}}</span></h2>
+  <p class="sub">{{SOLUTION_BODY}}</p>
+</section>
+
+<section class="slide">
+  <div class="glow"></div>
+  <p class="kicker">Product</p>
+  <h2>{{PRODUCT_HEADLINE}}</h2>
+  <div class="glass-grid">
+    <div class="glass"><span class="num">01</span>{{PRODUCT_POINT_1}}</div>
+    <div class="glass"><span class="num">02</span>{{PRODUCT_POINT_2}}</div>
+    <div class="glass"><span class="num">03</span>{{PRODUCT_POINT_3}}</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow cyan"></div>
+  <p class="kicker">Market</p>
+  <h2>{{MARKET_NOTE}}</h2>
+  <div class="metric-grid">
+    <div class="metric"><div class="n">{{MARKET_TAM}}</div><div class="l">TAM</div></div>
+    <div class="metric"><div class="n">{{MARKET_SAM}}</div><div class="l">SAM</div></div>
+    <div class="metric"><div class="n">{{MARKET_SOM}}</div><div class="l">SOM</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow"></div>
+  <p class="kicker">Business model</p>
+  <h2>{{MODEL_HEADLINE}}</h2>
+  <p class="sub">{{MODEL_BODY}}</p>
+</section>
+
+<section class="slide">
+  <div class="glow cyan"></div>
+  <p class="kicker">Traction</p>
+  <h2>Signal, <span class="grad">not noise</span></h2>
+  <div class="metric-grid">
+    <div class="metric"><div class="n">{{TRACTION_METRIC_1}}</div><div class="l">{{TRACTION_LABEL_1}}</div></div>
+    <div class="metric"><div class="n">{{TRACTION_METRIC_2}}</div><div class="l">{{TRACTION_LABEL_2}}</div></div>
+    <div class="metric"><div class="n">{{TRACTION_METRIC_3}}</div><div class="l">{{TRACTION_LABEL_3}}</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow"></div>
+  <p class="kicker">Competition</p>
+  <h2>{{COMPETITION_HEADLINE}}</h2>
+  <div class="glass-grid">
+    <div class="glass"><span class="num">01</span>{{ADVANTAGE_1}}</div>
+    <div class="glass"><span class="num">02</span>{{ADVANTAGE_2}}</div>
+    <div class="glass"><span class="num">03</span>{{ADVANTAGE_3}}</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow cyan"></div>
+  <p class="kicker">Team</p>
+  <h2>Built by <span class="grad">the right people</span></h2>
+  <div class="team">
+    <div class="glass"><div class="name">{{TEAM_NAME_1}}</div><div class="role">{{TEAM_ROLE_1}}</div></div>
+    <div class="glass"><div class="name">{{TEAM_NAME_2}}</div><div class="role">{{TEAM_ROLE_2}}</div></div>
+    <div class="glass"><div class="name">{{TEAM_NAME_3}}</div><div class="role">{{TEAM_ROLE_3}}</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="glow"></div><div class="glow cyan"></div>
+  <p class="kicker">The ask</p>
+  <h2>Raising <span class="grad">{{ASK_AMOUNT}}</span></h2>
+  <div class="glass-grid">
+    <div class="glass"><span class="num">01</span>{{ASK_USE_1}}</div>
+    <div class="glass"><span class="num">02</span>{{ASK_USE_2}}</div>
+    <div class="glass"><span class="num">03</span>{{ASK_USE_3}}</div>
+  </div>
+  <p class="footer-note">{{CONTACT_EMAIL}}</p>
+</section>
+
+<div class="hud" id="counter"></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  let i = 0;
+  const update = () => counter.textContent = (i + 1) + ' / ' + slides.length;
+  const go = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+    update();
+  };
+  addEventListener('keydown', e => {
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  let t;
+  addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const mid = scrollY + innerHeight / 2;
+      const n = slides.findIndex(s => mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight);
+      if (n >= 0) { i = n; update(); }
+    }, 80);
+  }, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
