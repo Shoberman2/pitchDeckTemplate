@@ -38,7 +38,9 @@ Run them in this sequence. Steps 1–3 are optional; 4–6 are the core loop.
 | 3 | `/pitch-recommend <idea>` | Scores your idea against the taxonomy, recommends a template with reasoning and a runner-up | *Optional* — a fast read before committing to the interview |
 | 4 | `/plan-pitchdeck <idea>` | **The interview.** Multiple-choice, slide by slide: deck mode, template, tagline, problem angle, market story, which objection to steer into, images. Saves `decks/<slug>/PLAN.md` | Start here for a real deck |
 | 5 | `/pitch-new <idea>` | **The build.** Finds your `PLAN.md` automatically, fills the template, runs a 12-point pre-flight against the investor playbook, outputs HTML + editable markdown | After planning (or standalone — it offers the interview if no plan exists) |
-| 6 | `/pitch-review <slug or path>` | **The grade.** 12-point scorecard, top fixes with rewritten copy, every finding attributed to its source (Hoffman, Seibel, DocSend…) | After building — and again after every edit |
+| 6 | `/pitch-screenshot <url> [slug]` | Captures real screenshots of **your** product (connected browser or Playwright) with a privacy pass, and places them in the deck's image slots | *Optional* — after building, if your deck shows the product |
+| 7 | `/pitch-images <slug>` | Web-searches free-license sources (Unsplash/Pexels/Pixabay) for cover/mood imagery, contact-sheet to choose, records credits. Refuses stock for team or product shots | *Optional* — after building, for atmosphere only |
+| 8 | `/pitch-review <slug or path>` | **The grade.** 12-point scorecard, top fixes with rewritten copy, every finding attributed to its source (Hoffman, Seibel, DocSend…) | Last — and again after every edit |
 
 Minimal path: `/pitch-new <idea>` alone works — it will offer to interview you or just draft everything itself.
 
@@ -50,7 +52,7 @@ The repo is a pipeline of four layers. Commands read downward; nothing writes up
 
 ```mermaid
 flowchart LR
-    R[research/<br/>themes.md · advice.md] --> C[".claude/commands/<br/>the six /pitch commands"]
+    R[research/<br/>themes.md · advice.md] --> C[".claude/commands/<br/>the eight /pitch commands"]
     T[templates/<br/>6 themes + placeholder contract] --> C
     C --> D[decks/<br/>your generated decks]
     A[".claude/agents/pitch-intake<br/>research agent"] -. maintains .-> R
@@ -66,7 +68,7 @@ flowchart LR
 
 All six share one placeholder contract — `templates/PLACEHOLDERS.md` defines the 41 `{{TOKEN}}`s (cover, problem, solution, product, market, model, traction, competition, team, ask) plus three optional image slots (cover background, product screenshot, team headshots). Because every template speaks the same contract, any plan can build into any template.
 
-**Layer 3 — Commands (`.claude/commands/`).** The six `/pitch-*` slash commands. They read the research and templates, never modify them, and write only to `decks/`. The playbook is enforced, not decorative: the interview only offers options that already comply (bottom-up market math, one business model, named competitors), the builder runs a pre-flight, and the reviewer grades with attribution.
+**Layer 3 — Commands (`.claude/commands/`).** The eight `/pitch-*` slash commands. They read the research and templates, never modify them, and write only to `decks/`. The playbook is enforced, not decorative: the interview only offers options that already comply (bottom-up market math, one business model, named competitors), the builder runs a pre-flight, and the reviewer grades with attribution. The two image commands carry hard honesty rules: stock photos may set mood but never impersonate your team or your product — product shots come from real captures of your actual platform.
 
 **Layer 4 — Output (`decks/`).** One folder per company: `PLAN.md` (your interview answers), `index.html` (the deck), `CONTENT.md` (all copy in plain markdown so you can edit text without touching HTML), and `assets/` (your images, if any). Figures only you can know are never invented — they appear as `[replace: your MRR]` stand-ins, and every command reports which ones you still owe.
 
