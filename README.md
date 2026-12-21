@@ -6,6 +6,18 @@ You describe your company. The kit interviews you, picks a design with a real li
 
 ---
 
+## Compare the six themes
+
+Select a cover to enlarge it. Each deck uses the same sample company. Open the [local gallery](examples/index.html) after cloning to try every deck.
+
+| Monochrome Authority | Bold Metrics | Product First |
+|---|---|---|
+| [![Monochrome Authority cover](examples/01-monochrome-authority/cover.jpg)](examples/01-monochrome-authority/cover.jpg) | [![Bold Metrics cover](examples/02-bold-metrics/cover.jpg)](examples/02-bold-metrics/cover.jpg) | [![Product First cover](examples/03-product-first/cover.jpg)](examples/03-product-first/cover.jpg) |
+
+| Gradient Modern | Editorial Narrative | Data Room |
+|---|---|---|
+| [![Gradient Modern cover](examples/04-gradient-modern/cover.jpg)](examples/04-gradient-modern/cover.jpg) | [![Editorial Narrative cover](examples/05-editorial-narrative/cover.jpg)](examples/05-editorial-narrative/cover.jpg) | [![Data Room cover](examples/06-data-room/cover.jpg)](examples/06-data-room/cover.jpg) |
+
 ## Quick start
 
 ```bash
